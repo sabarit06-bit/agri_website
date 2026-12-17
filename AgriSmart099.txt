@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriSmart | Farmer Dashboard</title>
+<style>
+:root{--g:#176b45;--gd:#10452f;--pale:#eaf5ed;--bg:#f4f7f4;--ink:#20352a;--muted:#718078;--line:#e3ebe4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{height:68px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:800;color:var(--g)}.logo span{color:#d39d28}.topright{font-size:13px;color:var(--muted)}
+.app{display:flex;min-height:calc(100vh - 68px)}aside{width:245px;background:#fff;border-right:1px solid var(--line);padding:20px 13px;flex-shrink:0}
+.navtitle{font-size:11px;color:#99a69e;font-weight:bold;padding:10px 12px;text-transform:uppercase;letter-spacing:1px}
+nav button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:#42564a;padding:12px;border-radius:10px;margin:2px 0;font-size:14px;font-weight:600}
+nav button:hover,nav button.active{background:var(--pale);color:var(--g)}
+main{padding:28px;width:100%;max-width:1400px;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.welcome h1{margin:0 0 7px;font-size:26px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+.pill{background:#eaf5ed;color:var(--g);border-radius:30px;padding:8px 12px;font-size:12px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 4px 15px #173b2808}
+.statlabel{color:var(--muted);font-size:12px}.statnum{font-size:25px;color:var(--g);font-weight:800;margin-top:9px}
+.contentgrid{display:grid;grid-template-columns:1.35fr .8fr;gap:16px}.panel h2{font-size:18px;margin:0 0 6px}.hint{font-size:12px;color:var(--muted);margin:0 0 17px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{font-size:12px;font-weight:bold;color:#43594b}input,select{width:100%;padding:11px;margin-top:7px;border:1px solid #dce6de;border-radius:9px;background:#fff;font-size:14px}input:focus,select:focus{outline:2px solid #b8dec3}
+button{border:0;cursor:pointer} .primary{background:var(--g);color:white;padding:12px 16px;border-radius:9px;font-weight:bold}.primary:hover{background:var(--gd)}.full{grid-column:1/-1}
+.result{display:none;margin-top:14px;background:var(--pale);border-radius:10px;padding:14px;font-size:13px;line-height:1.5}
+.tip{padding:13px;background:#fff8e8;border-radius:10px;margin-top:10px;font-size:13px;line-height:1.5}.tip b{color:#77551a}
+.section{display:none}.section.active{display:block}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.feature .ico{font-size:25px}.feature h3{font-size:15px;margin:10px 0 6px}.feature p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.mobilebar{display:none}footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.contentgrid{grid-template-columns:1fr}.featuregrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ header{height:60px;padding:0 15px}.app{display:block}aside{display:none}main{padding:18px 13px 85px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:22px}.stats{gap:9px}.card{padding:13px}.statnum{font-size:20px}.featuregrid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}
+ .mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:8;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom))}
+ .mobilebar button{background:transparent;color:#526459;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 7px}.mobilebar button.active{color:var(--g);font-weight:bold}.mobilebar span{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header><div class="logo">🌱 Agri<span>Smart</span></div><div class="topright">Farmer Portal&nbsp; • &nbsp;Demo</div></header>
+<div class="app">
+<aside><div class="navtitle">Main menu</div><nav id="sideNav">
+<button class="active" data-page="dashboard">🏠 Dashboard</button><button data-page="profile">👤 Farmer Profile</button><button data-page="crop">🌾 Crop Recommendation</button><button data-page="disease">🍃 Disease Detection</button><button data-page="fertilizer">🧪 Fertilizer Guide</button><button data-page="irrigation">💧 Irrigation Assistant</button><button data-page="weather">🌤️ Weather</button><button data-page="market">📈 Market Prices</button><button data-page="profit">🧮 Profit Calculator</button><button data-page="history">📋 History</button>
+</nav></aside>
+<main>
+<section class="section active" id="dashboard">
+<div class="welcome"><div><h1>Welcome to AgriSmart 👋</h1><p>Your smart farming companion. Make informed farming decisions.</p></div><span class="pill">● Demo website</span></div>
+<div class="stats"><div class="card"><div class="statlabel">🌱 Crop recommendations</div><div class="statnum" id="total">0</div></div><div class="card"><div class="statlabel">📋 Saved records</div><div class="statnum" id="saved">0</div></div><div class="card"><div class="statlabel">💧 Soil moisture</div><div class="statnum">Not connected</div></div><div class="card"><div class="statlabel">🌤️ Weather</div><div class="statnum">Not connected</div></div></div>
+<div class="contentgrid"><div class="panel"><h2>Quick Crop Recommendation</h2><p class="hint">Enter soil and climate values to try the sample recommendation form.</p>
+<form id="cropForm" class="formgrid">
+<label>Nitrogen (N)<input id="n" type="number" min="0" max="200" placeholder="e.g. 90" required></label><label>Phosphorus (P)<input id="p" type="number" min="0" max="200" placeholder="e.g. 42" required></label>
+<label>Potassium (K)<input id="k" type="number" min="0" max="200" placeholder="e.g. 43" required></label><label>Temperature (°C)<input id="temp" type="number" step="any" placeholder="e.g. 25" required></label>
+<label>Humidity (%)<input id="humidity" type="number" min="0" max="100" step="any" placeholder="e.g. 80" required></label><label>Soil pH<input id="ph" type="number" min="0" max="14" step="any" placeholder="e.g. 6.5" required></label>
+<label class="full">Rainfall (mm)<input id="rain" type="number" min="0" step="any" placeholder="e.g. 200" required></label><button class="primary full" type="submit">Get Crop Recommendation →</button>
+</form><div class="result" id="result" aria-live="polite"></div></div>
+<div class="panel"><h2>Farming Tips</h2><p class="hint">Helpful reminders for your farm</p><div class="tip"><b>Soil testing</b><br>Test soil before deciding fertilizer quantities.</div><div class="tip"><b>Water management</b><br>Water according to crop needs and soil moisture.</div><div class="tip"><b>Plant health</b><br>Check leaves regularly for early signs of pests or disease.</div><div class="tip"><b>Local guidance</b><br>Confirm recommendations with an agricultural expert.</div></div></div>
+</section>
+<section class="section" id="profile"><div class="panel"><h2>Farmer Profile</h2><p class="hint">Enter your details. This demo keeps them in this browser only.</p><form id="profileForm" class="formgrid"><label>Full name<input id="farmerName" placeholder="Enter your name" required></label><label>Phone number<input id="phone" type="tel" placeholder="Enter phone number"></label><label class="full">Village / District<input id="place" placeholder="e.g. Coimbatore"></label><button class="primary full">Save Profile</button></form><p id="profileMsg" class="hint"></p></div></section>
+<section class="section" id="crop"><div class="panel"><h2>Crop Recommendation</h2><p class="hint">Use the dashboard form to enter soil data and get a demo result.</p><button class="primary" onclick="showPage('dashboard')">Open recommendation form</button></div></section>
+<section class="section" id="disease"><div class="panel"><h2>Plant Disease Detection</h2><p class="hint">Feature planned for the next AI integration stage.</p><label>Choose a leaf image<input type="file" accept="image/*" id="leafFile"></label><p id="leafMsg" class="hint">Image preview only. Disease prediction requires a trained image model.</p><img id="leafPreview" style="display:none;max-width:220px;border-radius:12px;margin-top:12px"></div></section>
+<section class="section" id="fertilizer"><div class="panel"><h2>Fertilizer Guide</h2><p class="hint">Planned feature: fertilizer guidance based on soil test and selected crop. Confirm quantities with local agricultural experts.</p></div></section>
+<section class="section" id="irrigation"><div class="panel"><h2>Smart Irrigation Assistant</h2><p class="hint">Planned feature: soil moisture sensor integration and crop-specific irrigation guidance.</p></div></section>
+<section class="section" id="weather"><div class="panel"><h2>Weather Information</h2><p class="hint">Live forecast requires a weather service/API and your chosen location.</p></div></section>
+<section class="section" id="market"><div class="panel"><h2>Market Prices</h2><p class="hint">Live market rates require a verified market-price data source. We can connect one in a later step.</p></div></section>
+<section class="section" id="profit"><div class="panel"><h2>Farm Profit Calculator</h2><p class="hint">Enter estimates to calculate expected revenue and profit.</p><form id="profitForm" class="formgrid"><label>Expected yield (kg)<input id="yieldKg" type="number" min="0" required></label><label>Selling price per kg (₹)<input id="priceKg" type="number" min="0" step="any" required></label><label class="full">Total farming cost (₹)<input id="cost" type="number" min="0" required></label><button class="primary full">Calculate profit</button></form><div class="result" id="profitResult"></div></div></section>
+<section class="section" id="history"><div class="panel"><h2>Recommendation History</h2><p class="hint">Stored in this browser on this device. MySQL connection will be added later.</p><div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Crop suggestion</th><th>pH</th><th>Rainfall</th></tr></thead><tbody id="historyRows"></tbody></table></div><button class="primary" id="clearHistory" style="margin-top:14px;background:#6c7c72">Clear history</button></div></section>
+<footer>AgriSmart student project demo • Predictions and live services are not connected yet.</footer>
+</main></div>
+<div class="mobilebar" id="mobileNav"><button class="active" data-page="dashboard"><span>⌂</span>Home</button><button data-page="crop"><span>🌱</span>Crop</button><button data-page="disease"><span>🍃</span>Disease</button><button data-page="history"><span>▤</span>History</button><button data-page="profile"><span>♙</span>Profile</button></div>
+<script>
+function showPage(page){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const getRecords=()=>{try{return JSON.parse(localStorage.getItem('agriSmartRecords')||'[]')}catch(e){return []}};
+function render(){const a=getRecords();document.getElementById('total').textContent=a.length;document.getElementById('saved').textContent=a.length;document.getElementById('historyRows').innerHTML=a.length?a.slice().reverse().map(r=>`<tr><td>${r.date}</td><td>${r.crop}</td><td>${r.ph}</td><td>${r.rain} mm</td></tr>`).join(''):'<tr><td colspan="4">No recommendations saved yet.</td></tr>'}
+function demoPredict(v){if(v.rain>=180&&v.ph>=5.5&&v.ph<=7.5&&v.humidity>=60)return'Rice';if(v.temp>=25&&v.rain>=50&&v.rain<180)return'Maize';if(v.temp<22&&v.rain<100)return'Chickpea';if(v.ph>=6&&v.ph<=7.5&&v.temp>=20)return'Groundnut';return'Millet'}
+document.getElementById('cropForm').addEventListener('submit',e=>{e.preventDefault();const ids=['n','p','k','temp','humidity','ph','rain'],v={};ids.forEach(id=>v[id]=Number(document.getElementById(id).value));const crop=demoPredict({temp:v.temp,humidity:v.humidity,ph:v.ph,rain:v.rain});const a=getRecords();a.push({date:new Date().toLocaleDateString(),crop,ph:v.ph,rain:v.rain});localStorage.setItem('agriSmartRecords',JSON.stringify(a));document.getElementById('result').style.display='block';document.getElementById('result').innerHTML=`<b>Sample suggested crop: ${crop} 🌱</b><br>This is a demonstration rule, not a trained ML prediction. Connect your trained model before using for real farming decisions.`;render()});
+document.getElementById('clearHistory').addEventListener('click',()=>{if(confirm('Delete saved recommendation history from this browser?')){localStorage.removeItem('agriSmartRecords');render()}});
+document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();const p={name:farmerName.value,phone:phone.value,place:place.value};localStorage.setItem('agriSmartProfile',JSON.stringify(p));document.getElementById('profileMsg').textContent='Profile saved on this device.'});
+document.getElementById('leafFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=document.getElementById('leafPreview');im.src=u;im.style.display='block';document.getElementById('leafMsg').textContent='Image selected. AI disease detection is not connected yet.'});
+document.getElementById('profitForm').addEventListener('submit',e=>{e.preventDefault();const revenue=Number(yieldKg.value)*Number(priceKg.value),profit=revenue-Number(cost.value);const el=document.getElementById('profitResult');el.style.display='block';el.innerHTML=`Estimated revenue: ₹${revenue.toFixed(2)}<br>Estimated profit/loss: <b>₹${profit.toFixed(2)}</b><br><small>Estimate only; actual yield and market price may vary.</small>`});
+render();
+</script>
+</body></html>
